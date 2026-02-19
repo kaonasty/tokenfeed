@@ -2,7 +2,7 @@
 
 import { NewsItem } from "@/lib/harvester";
 import { formatDistanceToNow } from "date-fns";
-import { ExternalLink, Calendar, Tag } from "lucide-react";
+import { ExternalLink, Calendar } from "lucide-react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { FeedSource } from "@/lib/feeds";
