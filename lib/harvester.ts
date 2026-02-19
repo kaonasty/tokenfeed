@@ -1,6 +1,5 @@
 import Parser from 'rss-parser';
 import { FEED_SOURCES, FeedSource } from './feeds';
-import { parseISO, formatDistanceToNow, isValid } from 'date-fns';
 
 export interface NewsItem {
     id: string; // Unique ID (usually guid or url)
@@ -14,6 +13,32 @@ export interface NewsItem {
     category: FeedSource['category'];
     author?: string;
     thumbnail?: string; // If available
+}
+
+interface ParsedMediaNode {
+    $?: {
+        url?: string;
+    };
+}
+
+interface ParsedEnclosure {
+    url?: string;
+    type?: string;
+}
+
+interface ParsedFeedItem {
+    guid?: string;
+    link?: string;
+    title?: string;
+    pubDate?: string;
+    isoDate?: string;
+    contentSnippet?: string;
+    summary?: string;
+    creator?: string;
+    author?: string;
+    mediaContent?: ParsedMediaNode;
+    mediaThumbnail?: ParsedMediaNode;
+    enclosure?: ParsedEnclosure;
 }
 
 const parser = new Parser({
@@ -34,21 +59,17 @@ export async function fetchAllFeeds(): Promise<NewsItem[]> {
         try {
             const feed = await parser.parseURL(source.url);
 
-            const items = feed.items.map((item: any) => {
+            const items = (feed.items as ParsedFeedItem[]).map((item) => {
                 // Normalizing data
-                const pubDateRaw = item.pubDate || item.isoDate || new Date().toISOString();
-                let pubDate = pubDateRaw;
-
-                // Try to parse date to ISO if needed, but rss-parser usually gives standardized strings or raw.
-                // We will keep it loosely typed as string and format on client or here.
+                const pubDate = item.pubDate || item.isoDate || new Date().toISOString();
 
                 // Extract an image if possible
                 let thumbnail = '';
-                if (item.mediaContent && item.mediaContent['$'] && item.mediaContent['$'].url) {
-                    thumbnail = item.mediaContent['$'].url;
-                } else if (item.mediaThumbnail && item.mediaThumbnail['$'] && item.mediaThumbnail['$'].url) {
-                    thumbnail = item.mediaThumbnail['$'].url;
-                } else if (item.enclosure && item.enclosure.url && item.enclosure.type?.startsWith('image')) {
+                if (item.mediaContent?.$?.url) {
+                    thumbnail = item.mediaContent.$.url;
+                } else if (item.mediaThumbnail?.$?.url) {
+                    thumbnail = item.mediaThumbnail.$.url;
+                } else if (item.enclosure?.url && item.enclosure.type?.startsWith('image')) {
                     thumbnail = item.enclosure.url;
                 }
 
@@ -59,13 +80,13 @@ export async function fetchAllFeeds(): Promise<NewsItem[]> {
                     id: item.guid || item.link || Math.random().toString(),
                     title: item.title || 'Untitled',
                     link: item.link || '#',
-                    pubDate: pubDate,
+                    pubDate,
                     contentSnippet: contentSnippet.slice(0, 300) + (contentSnippet.length > 300 ? '...' : ''),
                     sourceId: source.id,
                     sourceName: source.name,
                     category: source.category,
                     author: item.creator || item.author || 'Unknown',
-                    thumbnail: thumbnail
+                    thumbnail,
                 } as NewsItem;
             });
 
@@ -77,7 +98,7 @@ export async function fetchAllFeeds(): Promise<NewsItem[]> {
     });
 
     const results = await Promise.all(promises);
-    results.forEach(feedItems => {
+    results.forEach((feedItems) => {
         allNews.push(...feedItems);
     });
 

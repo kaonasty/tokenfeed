@@ -3,7 +3,7 @@
 import { useState, useMemo } from "react";
 import { NewsItem } from "@/lib/harvester";
 import { NewsCard } from "./NewsCard";
-import { Search, Filter, RefreshCw } from "lucide-react";
+import { Search } from "lucide-react";
 import { FeedSource } from "@/lib/feeds";
 
 interface NewsFeedProps {
