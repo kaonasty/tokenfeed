@@ -26,6 +26,7 @@ export default function NewsFeed({ initialNews }: NewsFeedProps) {
 
     const categories: { id: FeedSource['category'] | 'all'; label: string }[] = [
         { id: 'all', label: 'All Feeds' },
+        { id: 'dev_tools', label: 'Dev Tools' },
         { id: 'ai_labs', label: 'AI Labs' },
         { id: 'hardware', label: 'Hardware' },
         { id: 'community', label: 'Community' },
@@ -44,8 +45,8 @@ export default function NewsFeed({ initialNews }: NewsFeedProps) {
                             key={cat.id}
                             onClick={() => setFilter(cat.id)}
                             className={`px-4 py-2 rounded-lg text-sm font-medium transition-all duration-300 border ${filter === cat.id
-                                    ? "bg-cyan-500 text-white border-cyan-400 shadow-[0_0_15px_rgba(6,182,212,0.5)]"
-                                    : "bg-slate-800/50 text-slate-400 border-slate-700 hover:border-slate-500 hover:text-slate-200"
+                                ? "bg-cyan-500 text-white border-cyan-400 shadow-[0_0_15px_rgba(6,182,212,0.5)]"
+                                : "bg-slate-800/50 text-slate-400 border-slate-700 hover:border-slate-500 hover:text-slate-200"
                                 }`}
                         >
                             {cat.label}

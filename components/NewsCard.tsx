@@ -13,6 +13,7 @@ interface NewsCardProps {
 }
 
 const CATEGORY_COLORS: Record<FeedSource['category'], string> = {
+    dev_tools: "bg-pink-500/10 text-pink-400 border-pink-500/20",
     ai_labs: "bg-cyan-500/10 text-cyan-400 border-cyan-500/20",
     hardware: "bg-emerald-500/10 text-emerald-400 border-emerald-500/20",
     community: "bg-purple-500/10 text-purple-400 border-purple-500/20",

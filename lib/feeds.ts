@@ -2,12 +2,46 @@ export interface FeedSource {
   id: string;
   name: string;
   url: string;
-  category: 'ai_labs' | 'hardware' | 'community' | 'technews';
+  category: 'ai_labs' | 'hardware' | 'community' | 'technews' | 'dev_tools';
   websiteUrl: string; // For linking to source
   description?: string;
 }
 
 export const FEED_SOURCES: FeedSource[] = [
+  // Dev Tools (New Core)
+  {
+    id: 'langchain',
+    name: 'LangChain',
+    url: 'https://blog.langchain.dev/rss/',
+    websiteUrl: 'https://blog.langchain.dev',
+    category: 'dev_tools',
+    description: 'Building applications with LLMs.'
+  },
+  {
+    id: 'pytorch',
+    name: 'PyTorch',
+    url: 'https://pytorch.org/feed.xml',
+    websiteUrl: 'https://pytorch.org/blog',
+    category: 'dev_tools',
+    description: 'The latest from the PyTorch team.'
+  },
+  {
+    id: 'ollama',
+    name: 'Ollama',
+    url: 'https://ollama.com/blog/index.xml', // Assuming standard Hugo/static site feed
+    websiteUrl: 'https://ollama.com/blog',
+    category: 'dev_tools',
+    description: 'Local LLM runtime updates.'
+  },
+  {
+    id: 'huggingface',
+    name: 'Hugging Face',
+    url: 'https://huggingface.co/blog/feed.xml',
+    websiteUrl: 'https://huggingface.co/blog',
+    category: 'dev_tools',
+    description: 'The AI community blog.'
+  },
+
   // AI Labs
   {
     id: 'openai',
@@ -20,7 +54,7 @@ export const FEED_SOURCES: FeedSource[] = [
   {
     id: 'anthropic',
     name: 'Anthropic',
-    url: 'https://www.anthropic.com/index.xml', 
+    url: 'https://www.anthropic.com/index.xml',
     websiteUrl: 'https://www.anthropic.com/news',
     category: 'ai_labs',
     description: 'Research and company news from Anthropic.'
@@ -32,14 +66,6 @@ export const FEED_SOURCES: FeedSource[] = [
     websiteUrl: 'https://deepmind.google/blog',
     category: 'ai_labs',
     description: 'Cutting-edge AI research from Google DeepMind.'
-  },
-  {
-    id: 'huggingface',
-    name: 'Hugging Face',
-    url: 'https://huggingface.co/blog/feed.xml',
-    websiteUrl: 'https://huggingface.co/blog',
-    category: 'community',
-    description: 'The AI community blog.'
   },
   {
     id: 'meta-ai',
@@ -54,7 +80,7 @@ export const FEED_SOURCES: FeedSource[] = [
   {
     id: 'nvidia-blog',
     name: 'NVIDIA Blog',
-    url: 'https://nvidianews.nvidia.com/releases.xml', 
+    url: 'https://nvidianews.nvidia.com/releases.xml',
     websiteUrl: 'https://nvidianews.nvidia.com/',
     category: 'hardware',
     description: 'AI hardware and computing news.'
@@ -62,7 +88,7 @@ export const FEED_SOURCES: FeedSource[] = [
   {
     id: 'groq',
     name: 'Groq',
-    url: 'https://wow.groq.com/feed/', // Common WordPress feed structure, verified if possible later
+    url: 'https://wow.groq.com/feed/',
     websiteUrl: 'https://wow.groq.com/',
     category: 'hardware',
     description: 'Fast AI inference chips.'
@@ -77,7 +103,7 @@ export const FEED_SOURCES: FeedSource[] = [
     category: 'technews',
     description: 'General AI industry news.'
   },
-   {
+  {
     id: 'simon-willison',
     name: 'Simon Willison',
     url: 'https://simonwillison.net/atom/entries/',
